@@ -99,6 +99,20 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/streamlit run app.py
 ```
 
+## Tests and CI
+
+The drift math (`src/drift.py` — PSI, band labels, KS/chi-square tests, schema
+diff, rename heuristic) is covered by unit tests in `tests/`
+(tested with the `normal_base`/`normal_shifted` fixtures in `conftest.py`):
+
+```bash
+pip install -r requirements.txt   # pytest is included
+python -m pytest tests/ -q
+```
+
+GitHub Actions (`.github/workflows/ci.yml`) byte-compiles the sources and
+runs the test suite on every push to `main` and every pull request.
+
 ## Design decisions
 
 - **PSI thresholds** (< 0.1 / 0.1–0.25 / > 0.25): the credit-risk industry standard for population stability. They're interpretable by non-statisticians and symmetric, unlike p-values, which are sample-size sensitive (note the KS test flagged `humidity_pct` at p = 0.03 while PSI said "no change" — both are reported so the reader sees the disagreement).
