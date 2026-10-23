@@ -113,6 +113,22 @@ python -m pytest tests/ -q
 GitHub Actions (`.github/workflows/ci.yml`) byte-compiles the sources and
 runs the test suite on every push to `main` and every pull request.
 
+## Examples
+
+- `examples/drift_walkthrough.py` — a fast, self-contained walkthrough of the
+  drift workflow on two small synthetic batches (clean baseline vs. a new batch
+  with injected defects: missing-value spike, out-of-range humidity, duplicate
+  rows, a renamed column, a new column, and a +6 °C temperature shift). Runs in
+  seconds, writes nothing to disk:
+
+```bash
+python examples/drift_walkthrough.py
+```
+
+It profiles both batches, runs per-column drift and the schema diff, prints the
+quality scores, and checks every finding against the injected ground truth —
+all defects are caught.
+
 ## Design decisions
 
 - **PSI thresholds** (< 0.1 / 0.1–0.25 / > 0.25): the credit-risk industry standard for population stability. They're interpretable by non-statisticians and symmetric, unlike p-values, which are sample-size sensitive (note the KS test flagged `humidity_pct` at p = 0.03 while PSI said "no change" — both are reported so the reader sees the disagreement).
