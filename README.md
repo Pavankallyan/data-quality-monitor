@@ -65,7 +65,11 @@ data-quality-monitor/
 │   ├── profile.py          # column + dataset profiling -> JSON
 │   ├── drift.py            # PSI, KS, chi-square, schema diff -> JSON
 │   └── report.py           # quality score, failed checks, charts
+├── .github/workflows/ci.yml  # byte-compile + pytest on push/PR
 ├── data/                   # baseline.csv, new.csv (generated)
+├── examples/
+│   └── drift_walkthrough.py  # in-memory drift walkthrough
+├── tests/                  # conftest.py, test_drift.py, test_profile.py
 └── report/
     ├── quality_report.json
     └── plots/              # missingness.png, psi.png, shift_temperature_c.png
@@ -102,8 +106,11 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 ## Tests and CI
 
 The drift math (`src/drift.py` — PSI, band labels, KS/chi-square tests, schema
-diff, rename heuristic) is covered by unit tests in `tests/`
-(tested with the `normal_base`/`normal_shifted` fixtures in `conftest.py`):
+diff, rename heuristic) is covered by `tests/test_drift.py`, and the profiling
+logic (`src/profile.py` — validity rules, completeness/validity/cardinality/
+uniqueness, dataset summary, duplicate detection, `profile_csv`) by
+`tests/test_profile.py` — 34 tests in total (tested with the
+`normal_base`/`normal_shifted` fixtures in `conftest.py`):
 
 ```bash
 pip install -r requirements.txt   # pytest is included
