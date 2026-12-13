@@ -70,7 +70,7 @@ data-quality-monitor/
 ├── examples/
 │   └── drift_walkthrough.py  # in-memory drift walkthrough
 ├── tests/                  # conftest.py, test_drift.py, test_profile.py,
-│                           # test_generate_data.py
+│                           # test_generate_data.py, test_report.py
 └── report/
     ├── quality_report.json
     └── plots/              # missingness.png, psi.png, shift_temperature_c.png
@@ -112,7 +112,11 @@ logic (`src/profile.py` — validity rules, completeness/validity/cardinality/
 uniqueness, dataset summary, duplicate detection, `profile_csv`) by
 `tests/test_profile.py`, and the synthetic generator (`src/generate_data.py`
 — clean-baseline ranges/categories and all six injected defects in the new
-batch) by `tests/test_generate_data.py` — 49 tests in total (tested with the
+batch) by `tests/test_generate_data.py`, and the reporting logic
+(`src/report.py` — weighted quality score, failed-check thresholds, drift
+findings, plot output, and an end-to-end `build_report` run reproducing the
+99.99/98.7 scores above) by `tests/test_report.py` — 61 tests in total
+(tested with the
 `normal_base`/`normal_shifted` fixtures in `conftest.py`):
 
 ```bash
