@@ -69,7 +69,8 @@ data-quality-monitor/
 ├── data/                   # baseline.csv, new.csv (generated)
 ├── examples/
 │   └── drift_walkthrough.py  # in-memory drift walkthrough
-├── tests/                  # conftest.py, test_drift.py, test_profile.py
+├── tests/                  # conftest.py, test_drift.py, test_profile.py,
+│                           # test_generate_data.py
 └── report/
     ├── quality_report.json
     └── plots/              # missingness.png, psi.png, shift_temperature_c.png
@@ -106,10 +107,12 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 ## Tests and CI
 
 The drift math (`src/drift.py` — PSI, band labels, KS/chi-square tests, schema
-diff, rename heuristic) is covered by `tests/test_drift.py`, and the profiling
+diff, rename heuristic) is covered by `tests/test_drift.py`, the profiling
 logic (`src/profile.py` — validity rules, completeness/validity/cardinality/
 uniqueness, dataset summary, duplicate detection, `profile_csv`) by
-`tests/test_profile.py` — 34 tests in total (tested with the
+`tests/test_profile.py`, and the synthetic generator (`src/generate_data.py`
+— clean-baseline ranges/categories and all six injected defects in the new
+batch) by `tests/test_generate_data.py` — 49 tests in total (tested with the
 `normal_base`/`normal_shifted` fixtures in `conftest.py`):
 
 ```bash
